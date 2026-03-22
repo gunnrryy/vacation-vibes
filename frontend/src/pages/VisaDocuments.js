@@ -66,6 +66,7 @@ const AccordionItem = ({ country, items }) => {
                         initial={{ height: 0 }}
                         animate={{ height: "auto" }}
                         exit={{ height: 0 }}
+                        transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                         className="overflow-hidden"
                     >
                         <div className="p-4 pt-0 border-t border-white/10 text-gray-400 text-sm">

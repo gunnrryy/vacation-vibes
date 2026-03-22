@@ -52,7 +52,7 @@ export default function ItineraryMarketplace() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
         >
           <h1 className="text-4xl md:text-6xl font-serif font-bold text-white mb-4">Curated Collections</h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">

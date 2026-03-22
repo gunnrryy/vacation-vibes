@@ -82,7 +82,7 @@ export default function VisaServices() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
         >
           <span className="text-luxury-gold uppercase tracking-[0.2em] text-sm font-bold">Global Access</span>
           <h1 className="text-4xl md:text-6xl font-serif font-bold text-white mb-6 mt-2">Visa Process Made Simple</h1>
@@ -115,7 +115,7 @@ export default function VisaServices() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.1, duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
               className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-luxury-gold/50 transition-colors text-center group"
             >
               <div className="w-14 h-14 mx-auto bg-luxury-gold/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-luxury-gold/20 transition-colors">

@@ -60,7 +60,7 @@ export default function Home() {
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
           >
             <h2 className="text-luxury-gold font-serif text-4xl md:text-5xl font-bold mb-6">
               A Journey of <br /> Discovery
@@ -98,6 +98,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
           >
             <span className="text-luxury-gold uppercase tracking-[0.2em] text-sm font-bold">What We Offer</span>
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-white mt-3 mb-6">Excellence in Every Detail</h2>

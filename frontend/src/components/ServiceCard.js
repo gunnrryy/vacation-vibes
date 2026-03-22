@@ -8,8 +8,9 @@ export default function ServiceCard({ title, icon, desc, delay = 0 }) {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay, ease: 'easeOut' }}
+            transition={{ duration: 0.5, delay, ease: [0.4, 0, 0.2, 1] }}
             whileHover={{ y: -5 }}
+            whileTap={{ scale: 0.98 }}
         >
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-luxury-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 

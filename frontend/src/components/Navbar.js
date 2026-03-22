@@ -20,6 +20,8 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const EASE = [0.4, 0, 0.2, 1];
+
   // Navbar background variants
   const navVariants = {
     hidden: { backgroundColor: 'rgba(0, 0, 0, 0)', backdropFilter: 'blur(0px)' },
@@ -29,14 +31,16 @@ export default function Navbar() {
       boxShadow: '0 4px 30px rgba(0, 0, 0, 0.1)'
     }
   };
+  const navTransition = { duration: 0.35, ease: EASE };
 
   return (
     <>
       <motion.nav
-        className="fixed top-0 w-full z-50 border-b border-white/10 transition-all duration-300"
+        className="fixed top-0 w-full z-50 border-b border-white/10"
         initial="hidden"
         animate={scrolled || open ? "visible" : "hidden"}
         variants={navVariants}
+        transition={navTransition}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-20 items-center">
@@ -86,9 +90,9 @@ export default function Navbar() {
               aria-label="Toggle navigation"
             >
               <div className="space-y-1.5">
-                <motion.span animate={{ rotateZ: open ? 45 : 0, y: open ? 8 : 0 }} className="block w-8 h-0.5 bg-current"></motion.span>
-                <motion.span animate={{ opacity: open ? 0 : 1 }} className="block w-8 h-0.5 bg-current"></motion.span>
-                <motion.span animate={{ rotateZ: open ? -45 : 0, y: open ? -8 : 0 }} className="block w-8 h-0.5 bg-current"></motion.span>
+                <motion.span animate={{ rotateZ: open ? 45 : 0, y: open ? 8 : 0 }} transition={{ duration: 0.2, ease: EASE }} className="block w-8 h-0.5 bg-current"></motion.span>
+                <motion.span animate={{ opacity: open ? 0 : 1 }} transition={{ duration: 0.15, ease: EASE }} className="block w-8 h-0.5 bg-current"></motion.span>
+                <motion.span animate={{ rotateZ: open ? -45 : 0, y: open ? -8 : 0 }} transition={{ duration: 0.2, ease: EASE }} className="block w-8 h-0.5 bg-current"></motion.span>
               </div>
             </button>
           </div>
@@ -101,6 +105,7 @@ export default function Navbar() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: EASE }}
               className="md:hidden bg-rich-black/95 backdrop-blur-xl border-t border-white/10 overflow-hidden"
             >
               <div className="px-4 py-6 flex flex-col gap-4">
