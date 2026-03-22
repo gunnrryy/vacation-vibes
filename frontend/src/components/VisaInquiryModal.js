@@ -122,7 +122,7 @@ export default function VisaInquiryModal({ isOpen, onClose, defaultDestination =
         setStatus('Submitting...');
 
         try {
-            const res = await fetch('http://localhost:5001/api/visa-inquiry', {
+            const res = await fetch('/api/visa-inquiry', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)

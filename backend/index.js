@@ -11,7 +11,10 @@ app.use(cors());
 app.use(express.json());
 
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  host: process.env.DB_HOST || '/var/run/postgresql',
+  port: process.env.DB_PORT || 5432,
+  user: process.env.DB_USER || 'yash',
+  database: process.env.DB_NAME || 'vacationvibes',
 });
 
 app.get('/', (req, res) => {
